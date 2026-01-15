@@ -12,20 +12,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.get("/seed", async (req, res) => {
-  try {
-    const book = await Book.create({
-      title: "The Alchemist",
-      author: "Paulo Coelho",
-      publishedYear: 1988,
-    });
-
-    res.status(201).json(book);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
 router.get("/", async (req, res) => {
   try {
     const books = await Book.find();
