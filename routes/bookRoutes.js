@@ -67,6 +67,21 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+router.delete("/:id", async (req, res) => {
+  try {
+    const deletedBook = await Book.findByIdAndDelete(req.params.id);
+
+    if (!deletedBook) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    res.json({ message: "Book deleted", deletedBook });
+  } catch (error) {
+    res.status(400).json({ error: "Invalid book ID" });
+  }
+});
+
+
 
 module.exports = router;
 
